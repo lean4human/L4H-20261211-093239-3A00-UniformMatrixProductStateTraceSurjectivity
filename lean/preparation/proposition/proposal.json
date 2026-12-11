@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For which positive integers $D,d,N$ does the complex trace parametrization fill the space of cyclically symmetric tensors? Equivalently, determine the least positive bond dimension for each physical dimension and length. The zero-padding argument in the paper gives monotonicity in the bond dimension, and the large-bond-dimension corollary guarantees a finite threshold.",
+      "id": "positive_parameters",
+      "lean_fragment": "  ∀ D d N : ℕ, 0 < D → 0 < d → 0 < N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The formal target gives a uniform finite classification by the following rational linear system. Let $W=\\{0,\\ldots,d-1\\}^{N}$ be the set of words, let $\\rho$ rotate a word by one place, and let $I=\\{0,\\ldots,d-1\\}\\times\\{0,\\ldots,D-1\\}^{2}$ index the entries of the matrix tuple. For a tuple of entries $x$ indexed by $I$, write $P_w(x)=\\operatorname{tr}(M_{w_1}\\cdots M_{w_N})$, where the entries of each $M_u$ come from $x$.",
+      "id": "ordered_trace",
+      "lean_fragment": "    let traceAt : FirstGrid → Word → ℚ := fun x w =>\n      let matrices : Fin d → Matrix (Fin D) (Fin D) ℚ :=\n        fun u i j => ((x (u, i, j)).val : ℚ)\n      ((List.ofFn fun k : Fin N => matrices (w k)).prod).trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The bond dimension $D$, physical dimension $d$, and number of sites $N$ are all positive. A complex tensor is given by its coordinate function $T:W\\to\\mathbb C$ in the standard tensor-product basis. It is cyclically symmetric when $T_{\\rho w}=T_w$ for every word $w$. A trace realization uses a single tuple of $d$ arbitrary complex $D\\times D$ matrices for all sites. For every cyclically symmetric $T$, surjectivity requires a tuple satisfying $\\operatorname{tr}(M_{w_1}\\cdots M_{w_N})=T_w$ simultaneously for every $w$.",
+      "id": "cyclic_target",
+      "lean_fragment": "    (∀ t : Word → ℂ, (∀ w : Word, t (w ∘ finRotate N) = t w) →\n      ∃ matrices : Fin d → Matrix (Fin D) (Fin D) ℂ,\n        ∀ w : Word, ((List.ofFn fun k : Fin N => matrices (w k)).prod).trace = t w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For any finite index set $J$, put $A_k(J)=\\{0,\\ldots,k\\}^{J}$ and write $z^a=\\prod_{j\\in J}z_j^{a_j}$. Use $\\sqcup$ for disjoint union and define the integers and finite index sets below.\n$$\n\\begin{aligned}\nB(m,s,e)&=\\bigl(2(s+1)(e+1)\\bigr)^{2^{m+2}},\\\\\nb_1&=B(dD^2,d^N,N),\\\\\nV&=W\\sqcup\\bigl(W\\times A_{b_1}(I)\\bigr),\\\\\nE&=W\\sqcup A_{b_1+N}(I),\\\\\nb_2&=B(|V|,|E|,2).\n\\end{aligned}\n$$",
+      "id": "bounds_and_index_sets",
+      "lean_fragment": "    let Word := Fin N → Fin d\n    let Entry := Fin d × Fin D × Fin D\n    let bound := fun (variables equations degree : ℕ) =>\n      (2 * (equations + 1) * (degree + 1)) ^ ((2 : ℕ) ^ (variables + 2))\n    let firstBound := bound (d * D * D) (d ^ N) N\n    let FirstExponent := Entry → Fin (firstBound + 1)\n    let FirstGrid := Entry → Fin (firstBound + N + 1)\n    let Variable := Sum Word (Word × FirstExponent)\n    let Equation := Sum Word FirstGrid\n    let secondBound := bound (Fintype.card Variable) (Fintype.card Equation) 2\n    let SecondExponent := Variable → Fin (secondBound + 1)\n    let SecondGrid := Variable → Fin (secondBound + 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the two summands of $V$ to index variables $T_w$ and $U_{w,a}$ and write $y=(T,U)$. The polynomials $G_\\eta$ indexed by the two summands of $E$ are given below.\n$$\n\\begin{aligned}\nG_w(y)&=T_{\\rho w}-T_w &&(w\\in W),\\\\\nG_x(y)&=\\sum_{w\\in W}\\sum_{a\\in A_{b_1}(I)}\n U_{w,a}x^a\\bigl(P_w(x)-T_w\\bigr)-1 &&(x\\in A_{b_1+N}(I)).\n\\end{aligned}\n$$",
+      "id": "first_certificate_equations",
+      "lean_fragment": "    let polynomialAt : SecondGrid → Equation → ℚ := fun y eq =>\n      match eq with\n      | Sum.inl w =>\n          ((y (Sum.inl (w ∘ finRotate N))).val : ℚ) - ((y (Sum.inl w)).val : ℚ)\n      | Sum.inr x =>\n          (Finset.univ.sum fun w : Word =>\n            (Finset.univ.sum fun a : FirstExponent =>\n              ((y (Sum.inr (w, a))).val : ℚ) *\n                (Finset.univ.prod fun i : Entry => ((x i).val : ℚ) ^ (a i).val)) *\n              (traceAt x w - ((y (Sum.inl w)).val : ℚ))) - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the given triple, prove that the trace parametrization is surjective onto the cyclic tensor space exactly when the following linear system has a rational solution in the unknowns $c_{\\eta,\\beta}$ shown below.\n$$\n\\sum_{\\eta\\in E}\\sum_{\\beta\\in A_{b_2}(V)}\n       c_{\\eta,\\beta}y^\\beta G_\\eta(y)=1\n       \\qquad\\text{for every }y\\in A_{b_2+2}(V).\n$$",
+      "id": "rational_consistency_equivalence",
+      "lean_fragment": "    (∃ c : Equation → SecondExponent → ℚ, ∀ y : SecondGrid,\n      (Finset.univ.sum fun eq : Equation =>\n        (Finset.univ.sum fun a : SecondExponent =>\n          c eq a *\n            (Finset.univ.prod fun v : Variable => ((y v).val : ℚ) ^ (a v).val)) *\n          polynomialAt y eq) = 1) ↔\n    (∀ t : Word → ℂ, (∀ w : Word, t (w ∘ finRotate N) = t w) →\n      ∃ matrices : Fin d → Matrix (Fin D) (Fin D) ℂ,\n        ∀ w : Word, ((List.ofFn fun k : Fin N => matrices (w k)).prod).trace = t w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "This specifies every matrix entry and right-hand side using only the three input parameters. Testing consistency over the rationals classifies every triple and determines the least bond dimension by testing successive positive values.",
+      "id": "least_bond_dimension",
+      "lean_fragment": "  ∀ D d N : ℕ, 0 < D → 0 < d → 0 < N →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c116c7d7a685dd4c709b7f770141d04339797abf",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for a finite rational linear consistency criterion that decides surjectivity for every positive parameter triple. Two levels of polynomial certificates encode missing fibers and certify their absence. The criterion and the paper’s large bond bound determine the smallest sufficient bond dimension.",
+      "credit": "Adam Czapliński, Mateusz Michałek and Tim Seynnaeve posed the classification question in their first preprint and proved sufficient conditions and special cases. The present target specifies the rational consistency criterion, whose degree bounds draw on Grete Hermann’s work on effective polynomial ideal membership.",
+      "motivation": "The same matrices are used at every site, so the trace coordinates always give a cyclically invariant tensor. The question asks when this constraint is sufficient for exact realization of every such tensor.",
+      "statement": "For which positive integers $D,d,N$ does the complex trace parametrization fill the space of cyclically symmetric tensors? Equivalently, determine the least positive bond dimension for each physical dimension and length. The zero-padding argument in the paper gives monotonicity in the bond dimension, and the large-bond-dimension corollary guarantees a finite threshold.\n\nThe formal target gives a uniform finite classification by the following rational linear system. Let $W=\\{0,\\ldots,d-1\\}^{N}$ be the set of words, let $\\rho$ rotate a word by one place, and let $I=\\{0,\\ldots,d-1\\}\\times\\{0,\\ldots,D-1\\}^{2}$ index the entries of the matrix tuple. For a tuple of entries $x$ indexed by $I$, write $P_w(x)=\\operatorname{tr}(M_{w_1}\\cdots M_{w_N})$, where the entries of each $M_u$ come from $x$.\n\nFor any finite index set $J$, put $A_k(J)=\\{0,\\ldots,k\\}^{J}$ and write $z^a=\\prod_{j\\in J}z_j^{a_j}$. Use $\\sqcup$ for disjoint union and define the integers and finite index sets below.\n$$\n\\begin{aligned}\nB(m,s,e)&=\\bigl(2(s+1)(e+1)\\bigr)^{2^{m+2}},\\\\\nb_1&=B(dD^2,d^N,N),\\\\\nV&=W\\sqcup\\bigl(W\\times A_{b_1}(I)\\bigr),\\\\\nE&=W\\sqcup A_{b_1+N}(I),\\\\\nb_2&=B(|V|,|E|,2).\n\\end{aligned}\n$$\nUse the two summands of $V$ to index variables $T_w$ and $U_{w,a}$ and write $y=(T,U)$. The polynomials $G_\\eta$ indexed by the two summands of $E$ are given below.\n$$\n\\begin{aligned}\nG_w(y)&=T_{\\rho w}-T_w &&(w\\in W),\\\\\nG_x(y)&=\\sum_{w\\in W}\\sum_{a\\in A_{b_1}(I)}\n U_{w,a}x^a\\bigl(P_w(x)-T_w\\bigr)-1 &&(x\\in A_{b_1+N}(I)).\n\\end{aligned}\n$$\nFor the given triple, prove that the trace parametrization is surjective onto the cyclic tensor space exactly when the following linear system has a rational solution in the unknowns $c_{\\eta,\\beta}$ shown below.\n$$\n\\sum_{\\eta\\in E}\\sum_{\\beta\\in A_{b_2}(V)}\n       c_{\\eta,\\beta}y^\\beta G_\\eta(y)=1\n       \\qquad\\text{for every }y\\in A_{b_2+2}(V).\n$$\nThis specifies every matrix entry and right-hand side using only the three input parameters. Testing consistency over the rationals classifies every triple and determines the least bond dimension by testing successive positive values.",
+      "title": "Surjectivity of the trace parametrization for uniform matrix product states"
+    },
+    "zh": {
+      "contribution": "本目标要求用有限有理线性系统的相容性判定任意正参数三元组的满射性。两层多项式证书分别编码无法实现的张量并判定其是否存在。结合论文给出的充分键维数上界，可以确定最小可行键维数。",
+      "credit": "Adam Czapliński、Mateusz Michałek 和 Tim Seynnaeve 在首版预印本提出参数分类问题，并证明了充分条件和若干特例。有限有理相容性判据是本目标的表述，其次数界基于 Grete Hermann 关于有效多项式理想成员关系的工作。",
+      "motivation": "在所有格点共用同一组矩阵时，迹坐标必然循环不变。原问题问在哪些参数下，只凭这项对称性就能保证每个张量均可由迹精确实现。",
+      "statement": "对哪些正整数 $D,d,N$，复数上的迹参数化填满循环对称张量空间？等价地，对每个物理维数和长度，确定最小正键维数。论文中的补零论证给出了关于键维数的单调性，大键维数推论保证该阈值有限。\n\n形式目标用下面的有限有理线性系统统一刻画所有参数。设 $W=\\{0,\\ldots,d-1\\}^{N}$ 为指标字集合，$\\rho$ 表示循环移位一位，$I=\\{0,\\ldots,d-1\\}\\times\\{0,\\ldots,D-1\\}^{2}$ 为矩阵族的条目指标。对一组由 $I$ 索引的条目 $x$，记 $P_w(x)=\\operatorname{tr}(M_{w_1}\\cdots M_{w_N})$，其中各矩阵 $M_u$ 的条目取自 $x$。\n\n对任意有限指标集 $J$，置 $A_k(J)=\\{0,\\ldots,k\\}^{J}$，并记 $z^a=\\prod_{j\\in J}z_j^{a_j}$。以 $\\sqcup$ 表示不交并，作如下定义。\n$$\n\\begin{aligned}\nB(m,s,e)&=\\bigl(2(s+1)(e+1)\\bigr)^{2^{m+2}},\\\\\nb_1&=B(dD^2,d^N,N),\\\\\nV&=W\\sqcup\\bigl(W\\times A_{b_1}(I)\\bigr),\\\\\nE&=W\\sqcup A_{b_1+N}(I),\\\\\nb_2&=B(|V|,|E|,2).\n\\end{aligned}\n$$\n用 $V$ 的两部分分别索引变量 $T_w$ 和 $U_{w,a}$，并写 $y=(T,U)$。多项式 $G_\\eta$ 由 $E$ 的两部分索引，定义如下。\n$$\n\\begin{aligned}\nG_w(y)&=T_{\\rho w}-T_w &&(w\\in W),\\\\\nG_x(y)&=\\sum_{w\\in W}\\sum_{a\\in A_{b_1}(I)}\n U_{w,a}x^a\\bigl(P_w(x)-T_w\\bigr)-1 &&(x\\in A_{b_1+N}(I)).\n\\end{aligned}\n$$\n证明对每组参数，迹参数化满射到循环张量空间，当且仅当下面以 $c_{\\eta,\\beta}$ 为未知量的线性系统有有理解。\n$$\n\\sum_{\\eta\\in E}\\sum_{\\beta\\in A_{b_2}(V)}\n       c_{\\eta,\\beta}y^\\beta G_\\eta(y)=1\n       \\qquad\\text{对每个 }y\\in A_{b_2+2}(V).\n$$\n系统系数和右端完全由三个输入参数确定。判定有理线性系统是否相容即可分类所有三元组，依次测试正键维数即可确定最小值。",
+      "title": "均匀矩阵乘积态的迹参数化何时满射"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-093239-3A00-UniformMatrixProductStateTraceSurjectivity",
+  "review_scope": {
+    "boundary_cases": "Parameters equal to one are retained and zero parameters are excluded by the source definition. The zero tensor is retained. For two sites the original image is the symmetric rank-bounded locus described in Proposition 2.8.",
+    "correspondence": {
+      "conclusion": "The finite system has a rational solution exactly when all cyclic complex tensors are realized coordinate by coordinate with a single matrix tuple for each tensor.",
+      "correspondence": "The right side is the original filling condition. The left side is a specified effective certificate criterion on the same positive triples. The known monotonicity and sufficient upper bound imply that this criterion determines the least positive bond dimension.",
+      "definitions": "The paper’s tensor basis gives complex functions on finite words. The trace of the ordered product from one matrix tuple gives each coordinate. The auxiliary variables and finite grids only define the proposed consistency test.",
+      "hypotheses": "Each parameter is a positive natural number. The matrices range freely over the complex numbers. The cyclic symmetry condition restricts the target tensor.",
+      "reviewer": "site-review-zR6uKQKvtvUVKv_j-Rk0-5cqYwkvXolgN4kM90nXljs",
+      "scope": "The question concerns the full affine trace image and thus includes zero. The literature also asks separate questions about closedness, the expected dimension of the closure and generic identifiability.",
+      "source_statement": "In the opening paragraph of the surjectivity subsection on page ten the authors ask which parameters make the trace image fill the cyclic tensor space."
+    },
+    "dependencies": "The source supplies cyclicity of trace, zero-padding monotonicity and the sufficient bond dimension bound. The finite criterion uses two bounded weak Nullstellensatz applications, two finite-grid identity tests and descent of linear consistency from complex to rational scalars.",
+    "domains": "The parameters and grid indices are finite or natural. The original trace map is complex, and the final linear consistency test is rational. Its coefficients come from integer grid values and traces.",
+    "nonvacuity": "Length one has a surjective trace map. At bond dimension two, physical dimension five and length two the image misses the identity matrix by the two-site rank bound. Thus the classification includes both outcomes.",
+    "preparer": "site-publication-c116c7d7a685dd4c709b7f770141d04339797abf",
+    "reviewer": "site-review-zR6uKQKvtvUVKv_j-Rk0-5cqYwkvXolgN4kM90nXljs",
+    "source_sha256": "7feed82d99bca1a29655068676169c6d6904357850b83ff3d85f99eaf58161ca",
+    "target_digest": "355526e3b112bce4b7261af96c5362c4185ff9f28603c4f74f6e184487cbd502"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Adam Czapliński",
+      "Mateusz Michałek",
+      "Tim Seynnaeve"
+    ],
+    "locator": "Section Three, subsection Two, opening paragraph on page ten",
+    "path": "README.md",
+    "prior_credit": "Czapliński, Michałek and Seynnaeve posed the parameter question and proved a sufficient large bond dimension bound. The finite rational consistency criterion is the formulation of the present target, based on classical effective polynomial ideal membership degree bounds due to Grete Hermann.",
+    "revision": "c116c7d7a685dd4c709b7f770141d04339797abf",
+    "sha256": "7feed82d99bca1a29655068676169c6d6904357850b83ff3d85f99eaf58161ca"
+  },
+  "source_digest": "7feed82d99bca1a29655068676169c6d6904357850b83ff3d85f99eaf58161ca",
+  "sources": {
+    "README.md": {
+      "sha256": "7feed82d99bca1a29655068676169c6d6904357850b83ff3d85f99eaf58161ca"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ D d N : ℕ, 0 < D → 0 < d → 0 < N →\n    let Word := Fin N → Fin d\n    let Entry := Fin d × Fin D × Fin D\n    let bound := fun (variables equations degree : ℕ) =>\n      (2 * (equations + 1) * (degree + 1)) ^ ((2 : ℕ) ^ (variables + 2))\n    let firstBound := bound (d * D * D) (d ^ N) N\n    let FirstExponent := Entry → Fin (firstBound + 1)\n    let FirstGrid := Entry → Fin (firstBound + N + 1)\n    let Variable := Sum Word (Word × FirstExponent)\n    let Equation := Sum Word FirstGrid\n    let secondBound := bound (Fintype.card Variable) (Fintype.card Equation) 2\n    let SecondExponent := Variable → Fin (secondBound + 1)\n    let SecondGrid := Variable → Fin (secondBound + 3)\n    let traceAt : FirstGrid → Word → ℚ := fun x w =>\n      let matrices : Fin d → Matrix (Fin D) (Fin D) ℚ :=\n        fun u i j => ((x (u, i, j)).val : ℚ)\n      ((List.ofFn fun k : Fin N => matrices (w k)).prod).trace\n    let polynomialAt : SecondGrid → Equation → ℚ := fun y eq =>\n      match eq with\n      | Sum.inl w =>\n          ((y (Sum.inl (w ∘ finRotate N))).val : ℚ) - ((y (Sum.inl w)).val : ℚ)\n      | Sum.inr x =>\n          (Finset.univ.sum fun w : Word =>\n            (Finset.univ.sum fun a : FirstExponent =>\n              ((y (Sum.inr (w, a))).val : ℚ) *\n                (Finset.univ.prod fun i : Entry => ((x i).val : ℚ) ^ (a i).val)) *\n              (traceAt x w - ((y (Sum.inl w)).val : ℚ))) - 1\n    (∃ c : Equation → SecondExponent → ℚ, ∀ y : SecondGrid,\n      (Finset.univ.sum fun eq : Equation =>\n        (Finset.univ.sum fun a : SecondExponent =>\n          c eq a *\n            (Finset.univ.prod fun v : Variable => ((y v).val : ℚ) ^ (a v).val)) *\n          polynomialAt y eq) = 1) ↔\n    (∀ t : Word → ℂ, (∀ w : Word, t (w ∘ finRotate N) = t w) →\n      ∃ matrices : Fin d → Matrix (Fin D) (Fin D) ℂ,\n        ∀ w : Word, ((List.ofFn fun k : Fin N => matrices (w k)).prod).trace = t w)\n",
+    "state": "preparing",
+    "target_digest": "355526e3b112bce4b7261af96c5362c4185ff9f28603c4f74f6e184487cbd502"
+  },
+  "target_id": "proposition"
+}
