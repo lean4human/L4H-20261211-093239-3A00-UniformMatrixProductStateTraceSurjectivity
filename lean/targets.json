@@ -33,11 +33,11 @@
         "locator": "Section Three, subsection Two, opening paragraph on page ten",
         "path": "README.md",
         "prior_credit": "Czapliński, Michałek and Seynnaeve posed the parameter question and proved a sufficient large bond dimension bound. The finite rational consistency criterion is the formulation of the present target, based on classical effective polynomial ideal membership degree bounds due to Grete Hermann.",
-        "revision": "c116c7d7a685dd4c709b7f770141d04339797abf",
-        "sha256": "7feed82d99bca1a29655068676169c6d6904357850b83ff3d85f99eaf58161ca"
+        "revision": "115be324b28e400cd034dec897187106860e05a1",
+        "sha256": "0f29c8566e57ea06e015339b2c9496b117a6c8ac40b5de9410fcaaf5e1ce6051"
       },
       "state": "preparing",
-      "target_digest": "355526e3b112bce4b7261af96c5362c4185ff9f28603c4f74f6e184487cbd502"
+      "target_digest": "d9888a2894ab1958497174f5244e0c8c40d76e3ca6c224edc7f7560564c9ef1e"
     }
   }
 }
