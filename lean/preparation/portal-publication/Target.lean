@@ -4,8 +4,8 @@ def wishpool_target_prop : Prop :=
   ∀ D d N : ℕ, 0 < D → 0 < d → 0 < N →
     let Word := Fin N → Fin d
     let Entry := Fin d × Fin D × Fin D
-    let bound := fun (variables equations degree : ℕ) =>
-      (2 * (equations + 1) * (degree + 1)) ^ ((2 : ℕ) ^ (variables + 2))
+    let bound := fun (numVariables equations degree : ℕ) =>
+      (2 * (equations + 1) * (degree + 1)) ^ ((2 : ℕ) ^ (numVariables + 2))
     let firstBound := bound (d * D * D) (d ^ N) N
     let FirstExponent := Entry → Fin (firstBound + 1)
     let FirstGrid := Entry → Fin (firstBound + N + 1)
