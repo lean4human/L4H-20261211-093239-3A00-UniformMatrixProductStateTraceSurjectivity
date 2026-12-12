@@ -24,6 +24,30 @@
           "value": "对给定的物理维数和长度，刻画哪些键维数能精确表示每个循环张量，并以有限判定确定最小充分键维数。"
         }
       },
+      "review": {
+        "boundary_cases": "Positive parameters including one remain in scope, as does the zero tensor. For two sites Proposition Two dot Eight identifies the image as the locus of symmetric matrices with rank at most the square of the bond dimension.",
+        "correspondence": {
+          "conclusion": "One family of rational coefficients satisfies every row of the second grid exactly when, for every cyclic complex tensor, there is a single tuple of complex matrices realizing all its coordinates.",
+          "correspondence": "The right side is the authors’ exact filling condition. The left side specifies a finite rational test on the same positive triples. Determining the least sufficient bond dimension from that pointwise test uses the monotonicity and finite bound proved in the paper.",
+          "definitions": "The paper’s tensor basis gives complex functions on finite words. The trace of the ordered product from one matrix tuple gives each coordinate. The auxiliary variables and finite grids only define the proposed consistency test.",
+          "hypotheses": "Each parameter is a positive natural number. The matrices range freely over the complex numbers. The cyclic symmetry condition restricts the target tensor.",
+          "reviewer": "site-review-OmfcIN6wxsNkkQu8hkUJFWTf5yXH9DNmoqFcB1KWlHU",
+          "scope": "The question concerns the full affine trace image and includes zero and every positive parameter triple. There is a separate closedness question, a separate classification by expected dimension of the closure and separate generic fiber questions.",
+          "source_statement": "In the opening paragraph of the surjectivity subsection on page ten the authors ask which parameters make the trace image fill the cyclic tensor space."
+        },
+        "dependencies": "The source supplies cyclicity of trace, zero-padding monotonicity and the sufficient bond dimension bound. The finite criterion uses two bounded weak Nullstellensatz applications, two finite-grid identity tests and descent of linear consistency from complex to rational scalars.",
+        "domains": "The original image uses complex matrices and complex tensors. The grids are finite products of inclusive intervals of natural numbers, and their entries are cast to the rationals for the finite linear system.",
+        "evidence": {
+          "audit_sha256": "8d495439ceeb7cdf5671fd9c5f0820522016a25915187b230273d41a85cac4df",
+          "owner_pull_request": 2,
+          "proposal_sha256": "d45d53622de14e53e9a5c9b5ddabaed01159d1d515d5cf4f1e04182f714abf55"
+        },
+        "nonvacuity": "Length one has a surjective trace map. At bond dimension two, physical dimension five and length two the image misses the identity matrix by the two-site rank bound. Thus the classification includes both outcomes.",
+        "preparer": "site-publication-115be324b28e400cd034dec897187106860e05a1",
+        "reviewer": "site-review-OmfcIN6wxsNkkQu8hkUJFWTf5yXH9DNmoqFcB1KWlHU",
+        "source_sha256": "0f29c8566e57ea06e015339b2c9496b117a6c8ac40b5de9410fcaaf5e1ce6051",
+        "target_digest": "d9888a2894ab1958497174f5244e0c8c40d76e3ca6c224edc7f7560564c9ef1e"
+      },
       "source": {
         "authors": [
           "Adam Czapliński",
@@ -36,7 +60,7 @@
         "revision": "115be324b28e400cd034dec897187106860e05a1",
         "sha256": "0f29c8566e57ea06e015339b2c9496b117a6c8ac40b5de9410fcaaf5e1ce6051"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d9888a2894ab1958497174f5244e0c8c40d76e3ca6c224edc7f7560564c9ef1e"
     }
   }

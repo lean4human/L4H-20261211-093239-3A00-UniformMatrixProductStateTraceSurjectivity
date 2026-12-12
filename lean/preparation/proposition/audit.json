@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero values fall outside the original parameter domain. A value of one in any position is within the frozen target.",
+      "clause": "positive_parameters",
+      "conclusion": "The equivalence is asserted separately for each admissible triple, including each possible choice of positive bond dimension.",
+      "definitions": "Bond dimension gives the square matrix size, physical dimension counts letters, and the number of sites is the word length.",
+      "dependencies": "The source for positivity is Definition 2.1 on page four. The Lean guards are ordinary inequalities on natural numbers.",
+      "hypotheses": "Definition 2.1 in the fixed preprint requires all three parameters to be strictly positive. The same three hypotheses precede all local definitions.",
+      "nonvacuity": "Positive parameter triples are available and include both known surjective and known nonsurjective cases.",
+      "quantifiers": "The outer quantifier ranges over every triple of natural numbers, with a separate positivity implication for each parameter.",
+      "scope_and_credit": "This clause retains the full parameter domain used by Czapliński, Michałek and Seynnaeve in the opening of the surjectivity subsection.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated letters select the same matrix at every occurrence. For length one the list product has one factor.",
+      "clause": "ordered_trace",
+      "conclusion": "The list of matrices follows the word in site order and its matrix product is traced. The same coordinate map over the complex numbers appears in the final realization.",
+      "definitions": "Words are functions from the ordered site indices to the letter indices. Matrix entries are indexed by letter, row and column.",
+      "dependencies": "Definition 2.1 and Equation 1 give the trace formula. Finite word types and the matrix trace from Mathlib encode it.",
+      "hypotheses": "The trace coordinate polynomial is defined by ordered matrix multiplication. Its rational evaluation uses the integral grid entries.",
+      "nonvacuity": "The trace coordinate is meaningful at the all-zero grid point and at each word. A zero matrix tuple realizes the zero tensor.",
+      "quantifiers": "For each first grid point and each word the trace is evaluated coordinatewise, using one whole matrix tuple for that grid point.",
+      "scope_and_credit": "The trace parametrization is the model in the source paper. The rational grid evaluation is part of the present formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero tensor and words with shorter cyclic periods are included. At length one the rotation condition is automatic.",
+      "clause": "cyclic_target",
+      "conclusion": "The complex trace equals the requested coordinate simultaneously for all words. Cyclicity of trace ensures that this is equality of the actual image and the cyclic tensor space.",
+      "definitions": "The word rotation is precomposition with the cyclic successor on the finite site indices. Invariance under the generator is invariance under all rotations.",
+      "dependencies": "The preprint gives containment by cyclicity of trace on page five. Its cyclic orbit sums on page seven describe the same coordinate subspace.",
+      "hypotheses": "The only restriction on target coordinates is cyclic invariance. Matrices are arbitrary complex square matrices, shared by all sites.",
+      "nonvacuity": "The cyclic space contains the zero tensor and nonzero tensors with constant coefficients. The universal requirement ranges over both.",
+      "quantifiers": "Every complex coordinate function fixed by one rotation is considered. For each such function there must be one matrix tuple realizing every word.",
+      "scope_and_credit": "Czapliński, Michałek and Seynnaeve ask which trace images fill this space. Closure, linear span and projective identifiability are separate questions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All exponent and grid intervals include zero and their upper endpoint. This includes the constant monomial and handles the smallest admissible parameters.",
+      "clause": "bounds_and_index_sets",
+      "conclusion": "The two calls to the bound use the counts of variables and equations and the corresponding degrees. The first grid reaches the first bound plus the trace degree, and the second grid reaches the second bound plus two.",
+      "definitions": "Finite functions encode componentwise exponents and grid coordinates from zero through each bound. Sum types preserve the word and grid tags. The local variable-count binder is spelled numVariables in the frozen Lean source.",
+      "dependencies": "Hermann’s effective ideal membership degree bounds motivate the two degree caps. The first and second grid sizes use the componentwise degrees after multiplication, with integer evaluation points.",
+      "hypotheses": "The first parameter count is the physical dimension times the square of the bond dimension. The number of fiber equations is the physical dimension to the power of the length.",
+      "nonvacuity": "All types used for grids are finite and have a zero point. The construction determines their sizes directly from the input.",
+      "quantifiers": "For each positive input triple the bounds and finite types are determined before either side of the equivalence is considered.",
+      "scope_and_credit": "The numerical bounds and index sets are the present certificate construction. The paper supplies the original trace map and parameter classification question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-zero matrix grid point and constant multiplier terms are included. The cyclic equations also allow tensor coordinates equal to zero.",
+      "clause": "first_certificate_equations",
+      "conclusion": "The grid equations express that a weighted sum of the trace minus target-coordinate polynomials equals one. A complex common zero of the auxiliary equations encodes a missing cyclic tensor.",
+      "definitions": "One summand stores tensor coefficients and the other stores first multiplier coefficients. The two equation branches use cyclic coordinate differences and the trace-fiber polynomials.",
+      "dependencies": "The first effective weak Nullstellensatz and evaluation on a product grid connect empty fibers to the auxiliary equations. Interpolation applies in each entry variable.",
+      "hypotheses": "The first grid entries are fixed in each equation. The only degree two terms in the auxiliary variables are products of a first multiplier coefficient and a tensor coordinate.",
+      "nonvacuity": "A missing tensor requires both cyclicity and an empty trace fiber. A realized tensor cannot have a polynomial certificate that its fiber is empty.",
+      "quantifiers": "For a fixed cyclic tensor, one first multiplier polynomial per word is represented by its bounded coefficients. The same auxiliary assignment must satisfy the cyclic equations and all first grid equations.",
+      "scope_and_credit": "The first certificate is a reformulation used for the full source question. Its auxiliary equations are distinct from the geometric closed-image criterion in Theorem 3.20.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the map fills the cyclic space the auxiliary equations have no complex common zero. If a tensor is missing, a complex common zero precludes the certificate identity.",
+      "clause": "rational_consistency_equivalence",
+      "conclusion": "The biconditional places rational consistency on the left and exact complex surjectivity on the right. Consistency certifies the absence of a missing cyclic tensor, and surjectivity is required to imply the existence of a rational certificate.",
+      "definitions": "Each coefficient is indexed by an auxiliary equation and a multiplier exponent vector. All entries multiplying it are fixed rational evaluations from the two grids.",
+      "dependencies": "The proof obligation uses the second bounded weak Nullstellensatz, grid identity testing, and descent of linear consistency for a finite rational system from the complex numbers to the rationals.",
+      "hypotheses": "The second auxiliary polynomials have degree at most two. The second grid reaches the componentwise degree of a multiplier times an auxiliary polynomial.",
+      "nonvacuity": "The first grid and second grid have at least one point. Proposition 2.8 supplies both an affirmative case at length one and a proper image for two sites, bond two and five labels.",
+      "quantifiers": "A single family of rational coefficients must satisfy every second grid row. The opposite side quantifies over every cyclic complex tensor and its simultaneous realization.",
+      "scope_and_credit": "The proposed rational biconditional answers the original parameter question by deciding each triple. The preprint provides partial classifications and sufficient conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest candidate is one and is considered. No test at bond dimension zero belongs to the original problem.",
+      "clause": "least_bond_dimension",
+      "conclusion": "The first positive matrix size whose rational system is consistent is the least sufficient size, using the pointwise biconditional. The monotonicity and existence results come from the source paper.",
+      "definitions": "The least bond dimension means the smallest positive matrix size whose trace image equals the whole cyclic tensor space.",
+      "dependencies": "Lemma 2.4 and Corollary 2.5 give the monotonicity. Corollary 3.18 gives termination of the search. Finite rational consistency can be decided by row reduction.",
+      "hypotheses": "Zero padding preserves every ordered trace for a positive word length. The paper supplies a finite sufficient bound in terms of length and cyclic dimension.",
+      "nonvacuity": "At each fixed physical dimension and length the set of successful candidates is nonempty by Corollary 3.18 in the fixed source.",
+      "quantifiers": "The outer Lean quantifier includes every positive candidate bond dimension at every fixed positive physical dimension and length. The anchored equivalence gives the test for each candidate.",
+      "scope_and_credit": "The manuscript explains a consequence of the proposed classification. The Lean fragment is the pointwise test used in that consequence. The preprint proves monotonicity and gives a finite sufficient size.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d45d53622de14e53e9a5c9b5ddabaed01159d1d515d5cf4f1e04182f714abf55",
+  "repository": "lean4human/L4H-20261211-093239-3A00-UniformMatrixProductStateTraceSurjectivity",
+  "reviewer_operation": "site-review-OmfcIN6wxsNkkQu8hkUJFWTf5yXH9DNmoqFcB1KWlHU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The opening of the surjectivity subsection in the first preprint states the parameter classification question. Definition Two dot One fixes the positive parameters and one shared complex matrix tuple in word order. The frozen manuscript and Lean file retain the actual image and every cyclic target, and specify a rational consistency test equivalent to surjectivity on each triple. Zero padding and the sufficient large bond bound from the paper make the least sufficient size recoverable from the pointwise test. The frozen criterion carries its own proof obligation and credits the effective ideal membership bounds used to formulate it.",
+  "source_digest": "0f29c8566e57ea06e015339b2c9496b117a6c8ac40b5de9410fcaaf5e1ce6051",
+  "target_id": "proposition"
+}
